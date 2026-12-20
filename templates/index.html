@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Christmas Camera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="gl"></canvas>
+    <canvas id="fx"></canvas>
+    <div id="ring"></div>
+
+    <div id="hint" class="hidden"></div>
+
+    <div id="controls" class="hidden">
+      <button id="btn-replay" class="btn hidden">Open again</button>
+    </div>
+
+    <div id="hat-picker" class="hidden" aria-label="Choose a 3D Christmas hat"></div>
+
+    <div id="start-screen">
+      <div class="card">
+        <h1>Christmas Camera</h1>
+        <p>Upload a photo for inside your gift, pick a 3D Christmas hat, hold your hand out in an asking pose (meminta), and bring your other hand close to pop it open!</p>
+
+        <div class="upload-box" id="upload-box">
+          <img id="photo-preview" src="/photo" alt="Gift photo preview">
+          <div class="upload-meta">
+            <label for="photo-input" class="btn ghost upload-btn">Upload Gift Photo</label>
+            <input id="photo-input" type="file" accept="image/*" hidden>
+            <span id="photo-name" class="upload-name">Using default holiday photo</span>
+            <input id="caption-input" class="caption-input" type="text" maxlength="42" value="Merry Christmas!" placeholder="Ucapan Merry Christmas...">
+          </div>
+        </div>
+
+        <button id="btn-start" class="btn big">Start Camera</button>
+        <p id="error" class="error hidden"></p>
+        <small>Your video &amp; photo stay in this browser. Nothing is uploaded.</small>
+      </div>
+    </div>
+    <div id="loading" class="hidden">Loading 3D hats, hand &amp; face models…</div>
+  </div>
+
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
